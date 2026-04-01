@@ -20,6 +20,21 @@ load_dotenv()
 if "agent_memory" not in st.session_state:
     st.session_state.agent_memory = AdaptiveMemoryManager()
 
+@st.cache_data
+def get_available_models(api_key):
+    """
+    Fetches models using the pre-defined GroqClient.list_models() function.
+    """
+    try:
+        # Strictly using the pre-defined list_models() from GroqClient
+        temp_client = GroqClient(api_key=api_key)
+        models = temp_client.list_models()
+        if models:
+            return sorted(models)
+    except Exception:
+        pass
+    return ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"]
+
 # Page configuration
 st.set_page_config(
     page_title="Naresh AI Submission - AgenticSearch",
@@ -75,11 +90,12 @@ with st.sidebar:
     # API Key Input
     groq_api_key = st.text_input("Groq API Key", type="password", value=os.getenv("GROQ_API_KEY", ""))
     
-    # Dynamic Model selection (using default list for now)
+    # Dynamic Model selection
+    available_models = get_available_models(groq_api_key)
     model_choice = st.selectbox(
         "Model Architecture",
-        ["llama-3.3-70b-versatile", "llama-3-8b-8192", "mixtral-8x7b-32768"],
-        index=0
+        available_models,
+        index=available_models.index("llama-3.3-70b-versatile") if "llama-3.3-70b-versatile" in available_models else 0
     )
     
     deep_search_mode = st.toggle("Deep Research Mode", value=False)
