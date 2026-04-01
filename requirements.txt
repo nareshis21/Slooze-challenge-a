@@ -1,0 +1,13 @@
+groq
+python-dotenv
+streamlit
+fastembed
+numpy
+playwright
+trafilatura
+duckduckgo-search
+pydantic
+lxml
+html5lib
+opencv-python-headless
+python-magic

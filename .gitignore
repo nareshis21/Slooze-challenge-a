@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Persistence
+memory.json
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+env/
+.env/
+
+# IDE / System
+.vscode/
+.idea/
+.DS_Store
+*.swp
