@@ -2,6 +2,9 @@
 
 **AgenticSearch** is a high-performance, asynchronous Research Agent designed for deep-web data synthesis and contextual memory retention. This project explores the intersection of **Browser Automation (Playwright)**, **Localized Vector Search (FastEmbed)**, and **High-Speed Inference (Groq)**.
 
+🚀 **[Live Demo: Try AgenticSearch on Hugging Face](https://huggingface.co/spaces/NEXAS/challenge-a)**
+
+
 ---
 
 ## 🔬 Architectural Decisions & Rationale
